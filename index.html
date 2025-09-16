@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90s Party Запрошення</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(45deg, #8A2BE2, #FF69B4, #00CED1, #32CD32, #FFD700);
+            background-size: 400% 400%;
+            animation: gradientShift 6s ease infinite;
+            font-family: 'Orbitron', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgba(25, 25, 40, 0.92);
+            border: 4px solid #FF69B4;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.5), inset 0 0 30px rgba(138, 43, 226, 0.2);
+            animation: neonGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neonGlow {
+            from { box-shadow: 0 0 30px rgba(255, 105, 180, 0.5), inset 0 0 30px rgba(138, 43, 226, 0.2); }
+            to { box-shadow: 0 0 50px rgba(255, 105, 180, 0.8), inset 0 0 40px rgba(138, 43, 226, 0.4); }
+        }
+        
+        .geometric-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(255, 255, 255, 0.03) 10px,
+                    rgba(255, 255, 255, 0.03) 20px
+                );
+            pointer-events: none;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .title {
+            font-size: 2.5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #FF69B4, #00CED1, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            animation: textGlow 3s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes textGlow {
+            from { filter: brightness(1) saturate(1); }
+            to { filter: brightness(1.2) saturate(1.5); }
+        }
+        
+        .subtitle {
+            color: #00CED1;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(0, 206, 209, 0.7);
+        }
+        
+        .content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .event-details {
+            background: rgba(255, 105, 180, 0.1);
+            border: 2px solid #FF69B4;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .couple-names {
+            font-size: 2em;
+            font-weight: 700;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            margin: 15px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .info-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 4px solid #00ffff;
+            border-radius: 10px;
+        }
+        
+        .info-title {
+            color: #00ffff;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .dress-code {
+            background: rgba(255, 255, 0, 0.1);
+            border: 2px dashed #ffff00;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .dress-code h3 {
+            color: #ffff00;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 0, 0.7);
+        }
+        
+        .fashion-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        .fashion-tag {
+            background: rgba(255, 0, 255, 0.3);
+            color: #ffffff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ff00ff;
+            font-size: 0.9em;
+            animation: tagFloat 4s ease-in-out infinite;
+        }
+        
+        .fashion-tag:nth-child(odd) {
+            animation-delay: -2s;
+        }
+        
+        @keyframes tagFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+        
+        .cassette {
+            width: 40px;
+            height: 25px;
+            background: #333;
+            border-radius: 3px;
+            position: relative;
+            display: inline-block;
+            margin: 0 10px;
+            animation: cassetteSpin 8s linear infinite;
+        }
+        
+        .cassette::before,
+        .cassette::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #666;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .cassette::before {
+            left: 8px;
+        }
+        
+        .cassette::after {
+            right: 8px;
+        }
+        
+        @keyframes cassetteSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .couple-names {
+                font-size: 1.5em;
+            }
+            
+            .fashion-items {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="geometric-bg"></div>
+        
+        <div class="header">
+            <div class="title">PARTY TIME!</div>
+            <div class="subtitle">90's Vibes Only</div>
+        </div>
+        
+        <div class="content">
+            <div class="event-details">
+                <div class="couple-names">МИКОЛА ❤️ ЮЛЯ</div>
+                <p style="font-size: 1.2em; color: #00ffff;">запрошують на</p>
+                <h2 style="color: #ff00ff; margin: 10px 0;">AFTER WEDDING PARTY</h2>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">📅 КОЛИ:</div>
+                <p><strong>13 ЖОВТНЯ 2025</strong></p>
+                <p style="font-size: 0.9em; color: #ffff00; margin-top: 5px;">Час розслабитися та відірватися по-справжньому!</p>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">📍 ДЕ:</div>
+                <p><strong>село ЗІРНЕ</strong></p>
+                <p>Березнівський район</p
+            
+            <div class="dress-code">
+                <h3>🕺 DRESS CODE: 90's STYLE 💃</h3>
+                <p style="margin-bottom: 15px;">Одягніться як справжні зірки 90-х!</p>
+                
+                <div class="fashion-items">
+                    <span class="fashion-tag">Джинси-кльош</span>
+                    <span class="fashion-tag">Яскраві кольори</span>
+                    <span class="fashion-tag">Спортивні костюми</span>
+                    <span class="fashion-tag">Кросівки</span>
+                    <span class="fashion-tag">Бандани</span>
+                    <span class="fashion-tag">Неонові аксесуари</span>
+                    <span class="fashion-tag">Крутки</span>
+                    <span class="fashion-tag">Oversize</span>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <div class="info-title">🎵 ПРОГРАМА:</div>
+                <p>✨ Хіти 90-х всю ніч</p>
+                <p>✨ Танці до ранку</p>
