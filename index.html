@@ -20,12 +20,21 @@
             font-family: 'Orbitron', monospace;
             min-height: 100vh;
             overflow-x: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
         }
         
         @keyframes gradientShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
+        }
+        
+        * {
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-perspective: 1000;
+            perspective: 1000;
         }
         
         .container {
@@ -38,6 +47,9 @@
             position: relative;
             box-shadow: 0 0 30px rgba(255, 105, 180, 0.5), inset 0 0 30px rgba(138, 43, 226, 0.2);
             animation: neonGlow 2s ease-in-out infinite alternate;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            will-change: box-shadow;
         }
         
         @keyframes neonGlow {
@@ -245,6 +257,173 @@
                 flex-direction: column;
                 align-items: center;
             }
+            
+            .rsvp-form {
+                padding: 15px;
+            }
+        }
+        
+        .rsvp-section {
+            background: rgba(138, 43, 226, 0.1);
+            border: 2px solid #8A2BE2;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .rsvp-form {
+            max-width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #00CED1;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #FF69B4;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333333;
+            font-size: 1em;
+            font-family: inherit;
+            font-weight: 600;
+        }
+        
+        .form-group select option {
+            background: #ffffff;
+            color: #333333;
+            padding: 10px;
+        }
+        
+        .form-group input[type="text"]:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00CED1;
+            box-shadow: 0 0 10px rgba(0, 206, 209, 0.5);
+            background: rgba(255, 255, 255, 1);
+        }
+        
+        .form-group input[type="text"]::placeholder {
+            color: #666666;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-option {
+            position: relative;
+        }
+        
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+        
+        .radio-label {
+            display: block;
+            padding: 15px 20px;
+            border: 2px solid #FF69B4;
+            border-radius: 10px;
+            background: rgba(255, 105, 180, 0.1);
+            color: #ffffff;
+            text-align: center;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .radio-label:hover {
+            background: rgba(255, 105, 180, 0.2);
+            transform: scale(1.02);
+        }
+        
+        .radio-option input[type="radio"]:checked + .radio-label.yes {
+            background: rgba(50, 205, 50, 0.3);
+            border-color: #32CD32;
+            color: #32CD32;
+            box-shadow: 0 0 15px rgba(50, 205, 50, 0.5);
+        }
+        
+        .radio-option input[type="radio"]:checked + .radio-label.no {
+            background: rgba(255, 69, 0, 0.3);
+            border-color: #FF4500;
+            color: #FF4500;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #FF69B4, #8A2BE2);
+            border: none;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #8A2BE2, #FF69B4);
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+        
+        .thank-you {
+            text-align: center;
+            background: rgba(50, 205, 50, 0.2);
+            border: 2px solid #32CD32;
+            border-radius: 10px;
+            padding: 20px;
+            color: #32CD32;
+        }
+        
+        .thank-you h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .status-message {
+            text-align: center;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: rgba(50, 205, 50, 0.2);
+            border: 1px solid #32CD32;
+            color: #32CD32;
+        }
+        
+        .status-error {
+            background: rgba(255, 69, 0, 0.2);
+            border: 1px solid #FF4500;
+            color: #FF4500;
         }
     </style>
 </head>
@@ -267,13 +446,15 @@
             <div class="info-section">
                 <div class="info-title">📅 КОЛИ:</div>
                 <p><strong>13 ЖОВТНЯ 2025</strong></p>
-                <p style="font-size: 0.9em; color: #ffff00; margin-top: 5px;">Час розслабитися та відірватися по-справжньому!</p>
+                <p><strong>16:00</strong></p>
+                <p style="font-size: 0.9em; color: #FFD700; margin-top: 5px;">Час розслабитися та відірватися по-справжньому!</p>
             </div>
             
             <div class="info-section">
                 <div class="info-title">📍 ДЕ:</div>
                 <p><strong>село ЗІРНЕ</strong></p>
-                <p>Березнівський район</p
+                <p>Березнівський район</p>
+            </div>
             
             <div class="dress-code">
                 <h3>🕺 DRESS CODE: 90's STYLE 💃</h3>
@@ -286,7 +467,7 @@
                     <span class="fashion-tag">Кросівки</span>
                     <span class="fashion-tag">Бандани</span>
                     <span class="fashion-tag">Неонові аксесуари</span>
-                    <span class="fashion-tag">Крутки</span>
+                    <span class="fashion-tag">Куртки</span>
                     <span class="fashion-tag">Oversize</span>
                 </div>
             </div>
@@ -295,3 +476,255 @@
                 <div class="info-title">🎵 ПРОГРАМА:</div>
                 <p>✨ Хіти 90-х всю ніч</p>
                 <p>✨ Танці до ранку</p>
+                <p>✨ Конкурси в стилі 90-х</p>
+                <p>✨ Фотозона з ретро атрибутикою</p>
+            </div>
+            
+            <div class="rsvp-section">
+                <h3 style="color: #FF69B4; text-align: center; margin-bottom: 20px; font-size: 1.4em; text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);">💌 ПІДТВЕРДІТЬ СВОЮ ПРИСУТНІСТЬ</h3>
+                
+                <form id="rsvpForm" class="rsvp-form">
+                    <div class="form-group">
+                        <label for="guestName">Ваше ім'я:</label>
+                        <input type="text" id="guestName" name="guestName" placeholder="Введіть ваше ім'я..." required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Чи будете на вечірці?</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="attendYes" name="attendance" value="Так" required>
+                                <label for="attendYes" class="radio-label yes">✨ ТАК! Буду відриватися!</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="attendNo" name="attendance" value="Ні" required>
+                                <label for="attendNo" class="radio-label no">😢 Ні, не зможу</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guestCount">Кількість осіб (включно з вами):</label>
+                        <select id="guestCount" name="guestCount" required>
+                            <option value="">Оберіть кількість...</option>
+                            <option value="1">1 особа</option>
+                            <option value="2">2 особи</option>
+                            <option value="3">3 особи</option>
+                            <option value="4">4 особи</option>
+                            <option value="5+">5+ осіб</option>
+                        </select>
+                    </div>
+                    
+                    <div id="statusMessage"></div>
+                    
+                    <button type="submit" class="submit-btn">
+                        🎉 ВІДПРАВИТИ ВІДПОВІДЬ 🎉
+                    </button>
+                </form>
+                
+                <div id="thankYouMessage" class="thank-you" style="display: none;">
+                    <h3>🎊 ДЯКУЄМО! 🎊</h3>
+                    <p>Ваша відповідь надіслана!</p>
+                    <p>Не забудьте одягнутися в стилі 90-х!</p>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <div class="cassette"></div>
+                <p style="margin: 15px 0;">Готуйтеся до найкрутішої ретро-вечірки!</p>
+                <p style="color: #FFD700; font-size: 0.9em;">🎵 Let's party like it's 1999! 🎵</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ✅ НАЛАШТУВАННЯ TELEGRAM БОТА - ГОТОВО!
+        const TELEGRAM_BOT_TOKEN = '8421364158:AAFByIrxlYD--LfRVcZSNwT1noXMKLuYNN4';
+        
+        // ✅ ВАШ РЕАЛЬНИЙ CHAT_ID З getUpdates
+        let TELEGRAM_CHAT_ID = 459716631; // Юлія (@yuullechkaa)
+
+        // Резервні варіанти (на всякий випадок)
+        const FALLBACK_CHAT_IDS = [
+            '@yuullechkaa',
+            459716631
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const rsvpForm = document.getElementById('rsvpForm');
+            
+            if (rsvpForm) {
+                rsvpForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const guestName = formData.get('guestName');
+                    const attendance = formData.get('attendance');
+                    const guestCount = formData.get('guestCount');
+                    
+                    // Формуємо повідомлення для Telegram
+                    const message = `🎉 НОВА ВІДПОВІДЬ НА ЗАПРОШЕННЯ 90-х! 🎉
+
+👤 Ім'я: ${guestName}
+✅ Присутність: ${attendance}
+👥 Кількість гостей: ${guestCount}
+📅 Дата: 13 жовтня 2025, 16:00
+📍 Місце: село Зірне, Березнівський район
+
+${attendance === 'Так' ? '🎊 УРА! Ще один гість на вечірці! 🕺💃' : '😢 Шкода, що не зможете прийти... 💔'}
+
+Відправлено: ${new Date().toLocaleString('uk-UA')}`;
+                    
+                    // Показуємо стан завантаження
+                    const submitBtn = this.querySelector('.submit-btn');
+                    const statusDiv = document.getElementById('statusMessage');
+                    
+                    if (submitBtn) {
+                        const originalText = submitBtn.textContent;
+                        submitBtn.textContent = '📤 Відправляється...';
+                        submitBtn.disabled = true;
+                        
+                        // Ховаємо попередні повідомлення про статус
+                        if (statusDiv) {
+                            statusDiv.innerHTML = '';
+                            statusDiv.className = 'status-message';
+                        }
+                    }
+                    
+                    // Функція для відправки в Telegram
+                    async function sendToTelegram(chatId) {
+                        const telegramUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                        
+                        try {
+                            const response = await fetch(telegramUrl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    chat_id: chatId,
+                                    text: message,
+                                    parse_mode: 'HTML'
+                                })
+                            });
+
+                            const responseData = await response.json();
+                            return { success: response.ok, data: responseData };
+                        } catch (error) {
+                            return { success: false, error: error.message };
+                        }
+                    }
+                    
+                    // Спробуємо відправити повідомлення
+                    let messageSent = false;
+                    
+                    // Спочатку пробуємо основний chat_id
+                    const mainResult = await sendToTelegram(TELEGRAM_CHAT_ID);
+                    
+                    if (mainResult.success) {
+                        messageSent = true;
+                        console.log('✅ Повідомлення успішно відправлено!');
+                        
+                        // Показуємо успіх
+                        if (statusDiv) {
+                            statusDiv.className = 'status-message status-success';
+                            statusDiv.innerHTML = '✅ Повідомлення успішно відправлено в Telegram!';
+                        }
+                    } else {
+                        console.error('❌ Помилка відправки:', mainResult);
+                        
+                        // Пробуємо fallback варіанти
+                        for (const fallbackId of FALLBACK_CHAT_IDS) {
+                            if (fallbackId !== TELEGRAM_CHAT_ID) {
+                                const fallbackResult = await sendToTelegram(fallbackId);
+                                if (fallbackResult.success) {
+                                    messageSent = true;
+                                    console.log('✅ Повідомлення відправлено через fallback chat_id');
+                                    break;
+                                }
+                            }
+                        }
+                        
+                        if (messageSent) {
+                            if (statusDiv) {
+                                statusDiv.className = 'status-message status-success';
+                                statusDiv.innerHTML = '✅ Повідомлення відправлено!';
+                            }
+                        } else {
+                            if (statusDiv) {
+                                statusDiv.className = 'status-message status-error';
+                                statusDiv.innerHTML = '❌ Помилка відправки. Перевірте налаштування Telegram бота.';
+                            }
+                        }
+                    }
+                        
+                        // Відновлюємо кнопку
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = '🎉 ВІДПРАВИТИ ВІДПОВІДЬ 🎉';
+                        }
+                        
+                        // Показуємо подяку
+                        setTimeout(() => {
+                            const formElement = document.getElementById('rsvpForm');
+                            const thankYouElement = document.getElementById('thankYouMessage');
+                            
+                            if (formElement) formElement.style.display = 'none';
+                            if (thankYouElement) {
+                                thankYouElement.style.display = 'block';
+                                
+                                // Персонізоване повідомлення
+                                if (attendance === 'Так') {
+                                    thankYouElement.innerHTML = `
+                                        <h3>🎊 СУПЕР! ДЯКУЄМО! 🎊</h3>
+                                        <p><strong>${guestName}</strong>, ваша відповідь надіслана в Telegram!</p>
+                                        <p>Не забудьте одягнутися в стилі 90-х! 💃🕺</p>
+                                        <p>Кількість гостей: <strong>${guestCount}</strong></p>
+                                        <div style="margin-top: 15px; font-size: 1.1em;">
+                                            🎵 Готуйтеся до найкрутішої ретро-вечірки! 🎵
+                                        </div>
+                                    `;
+                                } else {
+                                    thankYouElement.innerHTML = `
+                                        <h3 style="color: #FF69B4;">😢 ШКОДА! ДЯКУЄМО ЗА ВІДПОВІДЬ</h3>
+                                        <p><strong>${guestName}</strong>, жаль що не зможете прийти!</p>
+                                        <p>Може в наступний раз потанцюємо разом! 💔</p>
+                                        <div style="margin-top: 15px;">
+                                            Будемо сумувати за вами! 🥺
+                                        </div>
+                                    `;
+                                    thankYouElement.style.background = 'rgba(255, 105, 180, 0.2)';
+                                    thankYouElement.style.borderColor = '#FF69B4';
+                                }
+                            }
+                        }, 1500);
+                });
+                
+                // Анімація для радіо кнопок
+                const radioButtons = document.querySelectorAll('input[name="attendance"]');
+                radioButtons.forEach(radio => {
+                    radio.addEventListener('change', function() {
+                        const labels = document.querySelectorAll('.radio-label');
+                        labels.forEach(label => {
+                            label.style.transform = 'scale(1)';
+                        });
+                        
+                        if (this.checked) {
+                            const label = this.nextElementSibling;
+                            if (label) {
+                                label.style.transform = 'scale(1.05)';
+                                
+                                // Додаємо ефект пульсації
+                                label.style.animation = 'none';
+                                setTimeout(() => {
+                                    label.style.animation = 'pulse 0.6s ease-in-out';
+                                }, 10);
+                            }
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
